@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <a href="#">Youssef</a>
+      <ul>
+        <li class="active">Substract</li>
+        <li>Mince</li>
+        <li>Double</li>
+        <li>Divide</li>
+      </ul>
+    </header>
+    <div class="calculator-app">
+      <input type="text" class="result" />
+      <div class="keys">
+        <!-- For Test -->
+        <button class="operator" onclick="appendResult('+')">+</button>
+        <button onclick="appendResult('7')">7</button>
+        <!-- The Name Is Not Required -->
+        <button onclick="appendResult('8')">8</button>
+        <button onclick="appendResult('9')">9</button>
+        <button class="operator" onclick="appendResult('-')">-</button>
+        <button onclick="appendResult('4')">4</button>
+        <button onclick="appendResult('5')">5</button>
+        <button onclick="appendResult('6')">6</button>
+        <button class="operator" onclick="appendResult('*')">*</button>
+        <button onclick="appendResult('1')">1</button>
+        <button onclick="appendResult('2')">2</button>
+        <button onclick="appendResult('3')">3</button>
+        <button class="operator" onclick="appendResult('/')">/</button>
+        <button onclick="appendResult('0')">0</button>
+        <button onclick="appendResult('.')">.</button>
+        <button onclick="calculateResult()">=</button>
+        <button class="operator" onclick="RemoveResult()">C</button>
+      </div>
+    </div>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: hsl(0, 0%, 95%);
+        font-family: "Roboto", serif;
+      }
+      header {
+        position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        top: 0;
+        left: 0;
+        background-color: #fff;
+        width: 100%;
+        padding: 10px 20px;
+      }
+      header a {
+        text-decoration: none;
+        color: #000;
+        font-weight: bold;
+        font-size: 30px;
+      }
+      header ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding-right: 40px;
+      }
+      header ul li {
+        cursor: pointer;
+      }
+      header ul li.active {
+        color: hsl(27, 97%, 48%);
+        font-weight: bold;
+      }
+      .calculator-app {
+        background-color: hsl(0, 0%, 10%);
+        width: 500px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .calculator-app .result {
+        width: calc(100% - 50px);
+        padding: 25px;
+        font-size: 50px;
+        background-color: hsl(0, 0%, 15%);
+        border: none;
+        outline: none;
+        color: #fff;
+      }
+      .calculator-app .keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        padding: 20px;
+      }
+      .calculator-app .keys button {
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        font-size: 25px;
+        background-color: hsl(0, 0%, 20%);
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+      }
+      .calculator-app .keys button:hover {
+        background-color: hsl(0, 0%, 30%);
+      }
+      .calculator-app .keys button:active {
+        background-color: hsl(0, 0%, 20%);
+      }
+      .calculator-app .keys button.operator {
+        background-color: hsl(27, 97%, 43%);
+      }
+      .calculator-app .keys button.operator:hover {
+        background-color: hsl(27, 97%, 53%);
+      }
+      .calculator-app .keys button.operator:active {
+        background-color: hsl(27, 97%, 43%);
+      }
+    </style>
+    <script>
+      // Header Items
+      let lis = document.querySelectorAll("header ul li");
+
+        lis.forEach((li)=>{
+            li.addEventListener("click", ()=>{
+                lis.forEach((liRemove)=> liRemove.classList.remove("active"))
+                li.classList.add("active")
+            })
+        })
+      let result = document.querySelector(".result");
+      let calculated = false;
+
+      function appendResult(val) {
+        // I Need Remove Result Value After Equal Click
+        if (calculated) {
+          result.value = "";
+          calculated = false;
+        }
+        result.value += val;
+      }
+      function calculateResult() {
+        try {
+          result.value = eval(result.value);
+          calculated = true;
+        } catch (e) {
+          result.value = "Error";
+        }
+      }
+      function RemoveResult() {
+        result.value = "";
+      }
+    </script>
+  </body>
+</html>
